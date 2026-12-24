@@ -93,8 +93,6 @@ body.elfOn #miniQR{display:none!important}
 /* Fin */
 #end{display:none;margin:auto;text-align:center;max-width:800px}
 #end h1{font-size:clamp(32px,5vw,60px);color:var(--gold)}
-#gift{font-size:140px;animation:gift 1.6s ease-in-out infinite;display:inline-block;cursor:pointer}
-@keyframes gift{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.15)}}
 /* ===== Finale : le grand voyage ===== */
 #finale{position:fixed;inset:0;z-index:3;display:none;animation:finIn 1.2s both}
 @keyframes finIn{from{opacity:0}to{opacity:1}}
@@ -117,7 +115,7 @@ body.finale #sky{z-index:4}
 body.finale #ui{pointer-events:none}
 body.finale #end{pointer-events:auto}
 #end{max-height:92vh;overflow:auto}
-@media (max-height:820px){#gift{font-size:90px}#end h1{font-size:38px}}
+@media (max-height:820px){#end h1{font-size:38px}}
 /* Fenêtre de lancement */
 #launch{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px;position:relative}
 #launch h1{font-size:clamp(38px,6vw,84px);color:var(--gold);text-shadow:0 0 40px #ffd16688;margin:0}
@@ -270,14 +268,6 @@ body.inHome input[type=text],body.inHome input[type=number]{background:#2a100a;b
 @keyframes gspin{to{transform:rotate(360deg)}}
 .rhead{transform-box:fill-box;transform-origin:50% 100%;animation:rbob 2.2s ease-in-out infinite alternate}
 @keyframes rbob{to{transform:rotate(-5deg) translateY(-3px)}}
-#pGift{opacity:0}
-#pGift.drop{opacity:1;animation:giftdrop 1s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes giftdrop{from{transform:translateY(-760px)}to{transform:none}}
-#pGift .lid,#pGift .inside{transform-box:fill-box;transform-origin:50% 50%}
-#pGift.open .lid{animation:lidfly 1.1s ease-out forwards}
-@keyframes lidfly{to{transform:translateY(-300px) rotate(35deg);opacity:0}}
-#pGift .inside{opacity:0;transition:opacity .6s .3s}
-#pGift.open .inside{opacity:1}
 #pSpot{opacity:0;transition:opacity 1s}
 .bounce{animation:figjump .6s ease-in-out infinite alternate;transform-box:fill-box}
 @media (prefers-reduced-motion:reduce){.bell,.beam,.gear,.rays,.rhead,.fig,.bounce{animation:none}}
@@ -300,7 +290,7 @@ body.phone{overflow:auto}
   <div id="phPhoto">🎅</div>
   <h1 id="phTeam"></h1>
   <div class="big" id="phInfo">Connexion à la tour de contrôle…</div>
-  <input type="text" id="phInput" placeholder="Dans quelle ville est le traîneau ?" autocomplete="off" disabled>
+  <input type="text" id="phInput" placeholder="Nom de la ville" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
   <button id="phBtn" disabled>✅ Valider la réponse</button>
   <div id="phStatus"></div>
 </div>
@@ -384,7 +374,7 @@ body.phone{overflow:auto}
   <div id="finCap"></div>
   <div id="finBanner">🎄 Joyeux Noël 2026 ! 🎄</div>
   <button id="finSkip" class="sec small">⏭ Passer le voyage</button>
-  <button id="finBack">🎁 Revenir aux résultats</button>
+  <button id="finBack">🏆 Revenir aux résultats</button>
 </div>
 <div id="cine">
   <div id="cSleigh"><div class="cBob"></div><div id="cPhone">📞</div></div>
@@ -640,7 +630,6 @@ body.phone{overflow:auto}
 <path d="M-21 -98 Q0 -150 23 -98Z" fill="#d62839"/><rect x="-22" y="-103" width="44" height="9" rx="4" fill="#fff"/><circle cx="24" cy="-134" r="6" fill="#fff"/>
 <polygon points="-15,-104 -15,-120 -8,-112 0,-124 8,-112 15,-120 15,-104" fill="#ffd166" stroke="#b98a1d" stroke-width="2"/><circle cx="0" cy="-112" r="2.6" fill="#e63946"/>
 </g></g>
-<g id="pGift"><g transform="translate(800 872)"><g class="inside"><polygon points="0,-110 14,-84 44,-84 20,-66 30,-38 0,-56 -30,-38 -20,-66 -44,-84 -14,-84" fill="#ffd166"/></g><rect x="-52" y="-70" width="104" height="70" fill="#c1121f" stroke="#7a0f18" stroke-width="3"/><rect x="-9" y="-70" width="18" height="70" fill="#ffd166"/><g class="lid"><rect x="-60" y="-96" width="120" height="28" rx="4" fill="#e63946" stroke="#7a0f18" stroke-width="3"/><rect x="-9" y="-96" width="18" height="28" fill="#ffd166"/><path d="M0 -96 q-26 -34 -38 -8 q12 16 38 8 q26 8 38 -8 q-12 -26 -38 8z" fill="#ffd166" stroke="#b98a1d" stroke-width="2"/></g></g></g>
 </svg>
 <canvas id="poleFx"></canvas>
 <div id="poleBanner"></div>
@@ -688,7 +677,6 @@ const CONFIG = {
     "Sa photo en direct arrive sur vos écrans : il vous montre où il se trouve. À vous de lui dire dans quelle VILLE il est !",
     "Sur votre smartphone, écrivez la ville où se trouve le traîneau, puis validez ! Mettez-vous d'accord avec votre équipe avant !",
     "Attention… si l'apprenti Père Noël reste perdu, des enfants n'auront pas leur cadeau cette année. 😢",
-    "Mais pour vous remercier de votre aide exceptionnelle, il a un cadeau surprise pour l'équipe gagnante ! 🎁",
     "Le traîneau est en vue… Tout le monde à son poste. Première photo dans 3, 2, 1… 🚀"
   ],
   repliquesBon: [
@@ -725,49 +713,81 @@ function initPhone(){
   const room = params.get("room") || "salle";
   const ph = $("#phone"); ph.style.display="flex"; ph.classList.add(team);
   $("#phTeam").textContent = "Équipe " + team;
-  let peer, conn, roundId = -1, open = false, sent = false;
+  const inp = $("#phInput"), btn = $("#phBtn"), info = $("#phInfo"), status = $("#phStatus");
+  let peer = null, conn = null, peerAt = 0, connAt = 0, hiddenAt = 0;
+  let roundId = -1, open = false, sent = false, pending = false;
 
-  function setState(){
-    const inp=$("#phInput"), btn=$("#phBtn");
-    inp.disabled = btn.disabled = !(open && conn && conn.open);
+  // Brouillon conservé même si le téléphone recharge la page
+  const KEY = "noel26draft-" + room + "-" + team;
+  const saveDraft = () => { try{ sessionStorage.setItem(KEY, JSON.stringify({round:roundId, text:inp.value})) }catch(e){} };
+  const readDraft = () => { try{ return JSON.parse(sessionStorage.getItem(KEY)) }catch(e){ return null } };
+  const d0 = readDraft(); if(d0) inp.value = d0.text;
+
+  const online = () => !!(conn && conn.open);
+  // Le champ de saisie n'est jamais désactivé : le clavier reste ouvert
+  function setState(){ btn.disabled = !(open || roundId === -1); }
+
+  function makePeer(){
+    const old = peer; peer = null; conn = null;
+    if(old){ try{ old.destroy() }catch(e){} }
+    const p = new Peer(); peer = p; peerAt = Date.now();
+    p.on("open", ()=>{ if(p===peer) dial(); });
+    p.on("error", err=>{ if(p===peer && err.type==="peer-unavailable") conn = null; });
   }
-  function connect(){
-    $("#phInfo").textContent = "Connexion à la tour de contrôle…";
-    peer = new Peer();
-    peer.on("open", ()=>{
-      conn = peer.connect(CONFIG.peerPrefix + room, {reliable:true});
-      conn.on("open", ()=>{ conn.send({type:"join", team}); $("#phInfo").textContent="Connecté ✅ En attente de la prochaine photo…"; setState(); });
-      conn.on("data", onData);
-      conn.on("close", ()=>{ $("#phInfo").textContent="Connexion perdue… reconnexion ⏳"; setState(); setTimeout(()=>{try{peer.destroy()}catch(e){}connect()},2000)});
-      conn.on("error", ()=>{});
-    });
-    peer.on("error", ()=>{ setTimeout(()=>{try{peer.destroy()}catch(e){}connect()},2500) });
+  function dial(){
+    const old = conn;
+    const c = peer.connect(CONFIG.peerPrefix + room, {reliable:true}); conn = c; connAt = Date.now();
+    if(old){ try{ old.close() }catch(e){} }
+    c.on("open", ()=>{ if(c!==conn) return; c.send({type:"join", team}); info.textContent = "Connecté ✅ En attente de la prochaine photo…"; });
+    c.on("data", m=>{ if(c===conn) onData(m); });
+    c.on("close", ()=>{ if(c!==conn) return; conn = null; info.textContent = "Connexion perdue… reconnexion ⏳ (tu peux continuer à écrire)"; });
+    c.on("error", ()=>{});
+  }
+  // Une seule boucle de surveillance : elle ne fait rien tant que la connexion fonctionne
+  function ensure(){
+    if(online()) return;
+    const now = Date.now();
+    if(!peer || peer.destroyed || peer.disconnected || (!peer.open && now - peerAt > 15000)) makePeer();
+    else if(peer.open && (!conn || now - connAt > 10000)) dial();
   }
   function onData(m){
-    if(m.type==="state"){
-      if(m.teamName) $("#phTeam").textContent = m.teamName;
-      if(m.round!==roundId){ roundId=m.round; sent=false; $("#phInput").value=""; $("#phStatus").textContent=""; }
-      open = m.open;
-      if(m.open){
-        $("#phPhoto").textContent="🛷";
-        $("#phInfo").textContent = sent ? "Réponse envoyée ! Tu peux la modifier tant que c'est ouvert." : "Photo " + (m.round+1) + " : dans quelle ville est le traîneau ?";
-      } else {
-        $("#phPhoto").textContent = m.phase==="end" ? "🎁" : "⏳";
-        $("#phInfo").textContent = m.msg || "Patiente… la tour de contrôle révèle les réponses.";
-      }
-      if(m.score!==undefined) $("#phStatus").textContent = "Score : " + m.score + " point(s)";
-      setState();
+    if(m.type!=="state") return;
+    if(m.teamName) $("#phTeam").textContent = m.teamName;
+    if(m.round!==roundId){
+      const d = readDraft(), first = roundId === -1;
+      roundId = m.round; sent = false; pending = pending && first; status.textContent = "";
+      inp.value = (first && d && (d.round===m.round || d.round===-1)) ? d.text : "";
+      saveDraft();
     }
+    open = m.open;
+    if(open){
+      $("#phPhoto").textContent = "🛷";
+      info.textContent = sent ? "Réponse envoyée ! Tu peux la modifier et revalider." : "Photo " + (m.round+1) + " : dans quelle ville est le traîneau ?";
+    } else {
+      $("#phPhoto").textContent = m.phase==="end" ? "🎄" : "⏳";
+      info.textContent = m.msg || "Patiente… la tour de contrôle révèle les réponses.";
+    }
+    if(m.score!==undefined && !open) status.textContent = "Score : " + m.score + " point(s)";
+    setState();
+    if(open && inp.value){ if(pending) send(true); else if(!sent) send(false); }
+    if(!open) pending = false;
   }
   function send(final){
-    if(!conn||!conn.open) return;
-    conn.send({type:"answer", team, round:roundId, text:$("#phInput").value, final});
-    if(final){ sent=true; $("#phStatus").textContent="✅ Réponse validée !"; $("#phInfo").textContent="Réponse envoyée ! Tu peux la modifier tant que c'est ouvert."; if(navigator.vibrate) navigator.vibrate(60); }
+    saveDraft();
+    if(!online()){ if(final){ pending = true; status.textContent = "⏳ Envoi dès le retour de la connexion…"; ensure(); } return; }
+    if(!open) return;
+    conn.send({type:"answer", team, round:roundId, text:inp.value, final});
+    if(final){ sent = true; pending = false; status.textContent = "✅ Réponse validée !"; info.textContent = "Réponse envoyée ! Tu peux la modifier et revalider."; if(navigator.vibrate) navigator.vibrate(60); }
   }
-  $("#phInput").addEventListener("input", ()=>send(false));
-  $("#phBtn").addEventListener("click", ()=>send(true));
-  $("#phInput").addEventListener("keydown", e=>{ if(e.key==="Enter") send(true) });
-  connect();
+  inp.addEventListener("input", ()=>send(false));
+  btn.addEventListener("click", ()=>send(true));
+  inp.addEventListener("keydown", e=>{ if(e.key==="Enter") send(true) });
+  document.addEventListener("visibilitychange", ()=>{
+    if(document.hidden){ hiddenAt = Date.now(); return; }
+    if(hiddenAt && Date.now() - hiddenAt > 15000) makePeer(); else ensure();
+  });
+  info.textContent = "Connexion à la tour de contrôle…";
+  setState(); makePeer(); setInterval(ensure, 3000);
 }
 
 /* =====================================================================
@@ -866,12 +886,13 @@ function initHost(){
   function openPeer(){
     const room = $("#room").value.trim() || "salle"; store.set("noel26room",room);
     if(peer){try{peer.destroy()}catch(e){}}
-    peer = new Peer(CONFIG.peerPrefix + room);
+    const p = peer = new Peer(CONFIG.peerPrefix + room);
+    p.on("disconnected", ()=>setTimeout(()=>{ if(p===peer && !p.destroyed && p.disconnected) p.reconnect(); },2000));
     peer.on("connection", conn=>{
       conn.on("data", m=>onPhoneMsg(conn,m));
       conn.on("close", ()=>{ for(const t of ["A","B"]) S.conns[t]=S.conns[t].filter(c=>c!==conn); updateDots(); });
     });
-    peer.on("error", err=>{ if(err.type==="unavailable-id") setTimeout(openPeer,3000); });
+    p.on("error", err=>{ if(err.type==="unavailable-id") setTimeout(()=>{ if(p===peer) openPeer(); },3000); });
   }
   function onPhoneMsg(conn,m){
     if(m.type==="join"){
@@ -879,6 +900,7 @@ function initHost(){
       updateDots(); SFX.pop(); sendState(t);
     }
     if(m.type==="answer" && S.phase==="question" && m.round===S.idx){
+      if(!m.final && S.submitted[m.team]) return;
       S.answers[m.team]=m.text; if(m.final){ if(!S.submitted[m.team]) SFX.pop(); S.submitted[m.team]=true; }
       updateStatus();
     }
@@ -996,8 +1018,8 @@ function initHost(){
     if(!lineDone){ clearInterval(typing); $("#bubbleTxt").textContent=lineFull; lineDone=true; $("#elf").classList.remove("talk"); return; }
     if(lines.length){ li++; if(li<lines.length){ say(lines[li]); } else { const cb=onDone; lines=[]; onDone=null; if(cb) cb(); } }
   }
-  document.addEventListener("keydown",e=>{ if(e.code==="Space"&&lines.length){e.preventDefault();advance()} });
-  $("#bubble").onclick=advance;
+  document.addEventListener("keydown",e=>{ if(e.code==="Space"&&lines.length){e.preventDefault();if(!e.repeat)advance()} });
+  document.addEventListener("click",e=>{ if(lines.length && !e.target.closest("button,input,label,#hostmini,#videoLayer")) advance(); });
   function hideElf(){ $("#elfZone").style.display="none"; document.body.classList.remove("elfOn"); }
 
   /* ---------- Page des prénoms ---------- */
@@ -1027,7 +1049,7 @@ function initHost(){
 
   /* ---------- Casino du Pôle Nord : la machine à sous qui forme les équipes ---------- */
   const CASINO=(function(){
-    const CH=84, SYMS=["🎄","⭐","🎁","🔔","🦌","❄️","🍬","🎅"];
+    const CH=84, SYMS=["🎄","⭐","🔔","🦌","❄️","🍬","🎅"];
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const page=$("#casinoPage"), reelsBox=$("#csReels"), lever=$("#csLever"), goBtn=$("#csGo"), hint=$("#casinoHint"), machine=$("#csMachine");
     let drawn=null, players=[], cols=[], spinning=false, isReady=false, done=false, onDone=null, fitFont=28;
@@ -1056,7 +1078,7 @@ function initHost(){
         const strip=document.createElement("div");strip.className="csStrip";
         idle.forEach(o=>strip.appendChild(mkItem(o)));
         reel.appendChild(strip);reelsBox.insertBefore(reel,reelsBox.querySelector(".csGlow"));
-        cols.push({reel,strip,last:idle,fin:[{t:t1[i]},t2[i]?{t:t2[i]}:{t:"🎁",sym:1}],running:false,idx:0});
+        cols.push({reel,strip,last:idle,fin:[{t:t1[i]},t2[i]?{t:t2[i]}:{t:"🎄",sym:1}],running:false,idx:0});
       }
       reelsBox.classList.remove("done");
     }
@@ -1104,7 +1126,7 @@ function initHost(){
       const sp=split(players), N=cols.length;
       const rowA=sh(sp.t1), rowB=sh([...sp.t2,...Array(Math.max(0,N-sp.t2.length)).fill(null)]);
       cols.forEach((c,i)=>{
-        c.fin=[{t:rowA[i]},rowB[i]?{t:rowB[i]}:{t:"🎁",sym:1}];
+        c.fin=[{t:rowA[i]},rowB[i]?{t:rowB[i]}:{t:"🎄",sym:1}];
       });
       drawn={A:rowA.filter(Boolean),B:rowB.filter(Boolean)};
       let finished=0;
@@ -1171,27 +1193,39 @@ function initHost(){
   const CINE=(function(){
     const box=$("#cine"), sl=$("#cSleigh"), mp=$("#cMap"), bub=$("#cBubble"), cap=$("#cCap"), ph=$("#cPhone");
     const cl=$("#sleigh").cloneNode(true); cl.removeAttribute("id"); sl.querySelector(".cBob").appendChild(cl);
-    let skipWait=null, aborted=false, running=false;
+    let skipWait=null, tap=null, aborted=false, running=false;
+    // Attente d'une animation
     const wait=ms=>new Promise(res=>{
       if(aborted) return res();
       const done=()=>{clearTimeout(t);skipWait=null;res()};
       const t=setTimeout(done,ms); skipWait=done;
     });
+    // Attente du clic ou de la barre Espace
+    const waitTap=()=>new Promise(res=>{
+      if(aborted) return res();
+      const t0=Date.now();
+      tap=()=>{ if(!aborted && Date.now()-t0<300) return; tap=null; setTimeout(res,0); };
+    });
     const chk=()=>{ if(aborted) throw "abort" };
-    box.addEventListener("click",()=>{ if(skipWait) skipWait() });
-    document.addEventListener("keydown",e=>{ if(e.code==="Space"&&running&&skipWait){e.preventDefault();skipWait()} });
-    $("#cSkip").onclick=e=>{ e.stopPropagation(); aborted=true; if(skipWait) skipWait(); };
+    document.addEventListener("click",e=>{ if(running && tap && !e.target.closest("button,#hostmini")) tap() });
+    document.addEventListener("keydown",e=>{ if(e.code==="Space"&&running){e.preventDefault(); if(tap&&!e.repeat) tap()} });
+    $("#cSkip").onclick=e=>{ e.stopPropagation(); aborted=true; if(skipWait) skipWait(); if(tap) tap(); };
     const caption=t=>{cap.textContent=t;cap.style.opacity=t?1:0};
+    const readCaption=async()=>{
+      const h=document.createElement("small"); h.textContent="[clic / Espace pour continuer]";
+      h.style.cssText="display:block;font-size:.45em;opacity:.7"; cap.appendChild(h);
+      await waitTap(); chk();
+    };
     async function say(txt,whisper){
       bub.classList.toggle("whisper",!!whisper);
       $("#cWho").textContent="🛷 L'apprenti Père Noël"+(whisper?" (en chuchotant)":"");
       $("#cTxt").textContent=txt; bub.classList.add("on"); SFX.pop();
-      await wait(Math.max(2800,txt.length*65)); chk();
+      await waitTap(); chk();
     }
     const move=(x,y,r,sec,ease)=>{ sl.style.transition="transform "+sec+"s "+ease; sl.style.transform="translate("+x+"px,"+y+"px) rotate("+r+"deg)"; };
     const mapTo=(x,y,r,sc,sec,ease)=>{ mp.style.transition="transform "+sec+"s "+ease; mp.style.transform="translate("+x+"px,"+y+"px) rotate("+r+"deg) scale("+sc+")"; };
     async function play(cb){
-      running=true; aborted=false; skipWait=null;
+      running=true; aborted=false; skipWait=null; tap=null;
       const W=innerWidth, H=innerHeight, sw=Math.min(270,W*.32);
       sl.style.width=sw+"px"; box.style.display="block";
       bub.classList.remove("on"); caption(""); ph.style.opacity=0; mp.style.opacity=0; sl.classList.remove("shake");
@@ -1200,11 +1234,11 @@ function initHost(){
       void sl.offsetHeight;
       let skipped=false;
       try{
-        caption("🌙 La nuit de Noël, au Pôle Nord… dans l'écurie du Père Noël"); await wait(2800); chk();
+        caption("🌙 La nuit de Noël, au Pôle Nord… dans l'écurie du Père Noël"); await readCaption();
         caption(""); move(W*.14,H*.58,-2,3,"ease-out"); await wait(2800); chk();
         await say("Chuuut… Papa dort à poings fermés. Cette année, c'est MOI qui fais la tournée de Noël ! 🤫",true);
         bub.classList.remove("on"); caption("🛷 L'apprenti Père Noël emprunte le traîneau… en cachette !"); SFX.whoosh();
-        move(W*.40,H*.30,-10,3.4,"cubic-bezier(.3,.1,.3,1)"); await wait(3300); chk();
+        move(W*.40,H*.30,-10,3.4,"cubic-bezier(.3,.1,.3,1)"); await wait(3300); chk(); await readCaption();
         caption("");
         await say("Avec ma carte d'orientation, je trouverai toutes les maisons les yeux fermés !");
         bub.classList.remove("on");
@@ -1212,7 +1246,7 @@ function initHost(){
         mp.style.transition="none"; mp.style.transform="translate("+mx+"px,"+my+"px) rotate(-8deg) scale(1)"; mp.style.opacity=1; void mp.offsetHeight;
         await wait(1000); chk();
         SFX.whoosh(); caption("💨 Un coup de vent !"); sl.classList.add("shake");
-        mapTo(mx+W*.12,my-H*.14,70,1.1,.9,"ease-out"); await wait(1000); chk();
+        mapTo(mx+W*.12,my-H*.14,70,1.1,.9,"ease-out"); await wait(1000); chk(); await readCaption();
         caption(""); mapTo(mx+W*.22,H+140,720,.7,3,"cubic-bezier(.5,0,.9,.6)");
         await say("MA CARTE !!! Reviens ! 😱");
         sl.classList.remove("shake"); mp.style.opacity=0;
@@ -1575,14 +1609,14 @@ function initHost(){
     const r=$("#end");r.style.display="block";r.style.animation="resIn .9s both";
   };
   document.addEventListener("click",e=>{if(!epiOn)return;if(e.target.closest("#hostmini"))return;e.stopPropagation();epiNext()},true);
-  document.addEventListener("keydown",e=>{if(epiOn&&e.code==="Space"){e.preventDefault();epiNext()}});
+  document.addEventListener("keydown",e=>{if(epiOn&&e.code==="Space"){e.preventDefault();if(!e.repeat)epiNext()}});
 
   /* ---------- Pôle Nord : la cérémonie de la médaille d'honneur ---------- */
   const POLE=(function(){
     const root=$("#pole"), svg=$("#poleSvg"), pcv=$("#poleFx"), pcx=pcv.getContext("2d"), bub=$("#poleBubble"), banEl=$("#poleBanner"), medalEl=$("#poleMedal");
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const COLORS=["#ff4d6d","#ffd166","#4cc9f0","#7CFF9E","#ffffff","#c77dff","#ff8c42"];
-    let on=false, steps=[], si=-1, typing=null, full="", lineDone=true, autoT=null, parts=[], tootT=null, info=null;
+    let on=false, steps=[], si=-1, typing=null, full="", lineDone=true, parts=[], tootT=null, info=null;
     const ok=()=>!S.muted && $("#fx").checked;
 
     /* --- Sons : trompettes, grelots, applaudissements, feux d'artifice --- */
@@ -1672,7 +1706,6 @@ function initHost(){
         pl.innerHTML="<b>"+esc(S.names[t])+"</b>"+esc(m.join(" · "));
       });
       $("#pSpot").style.opacity=0;$("#pSpot").innerHTML="";
-      $("#pGift").classList.remove("drop","open");
     }
     function spotlight(){
       const tie=!info.winner,list=tie?["A","B"]:[info.winner];
@@ -1700,8 +1733,8 @@ function initHost(){
       const a=info.a,b=info.b,w=info.winner,n=S.cities.length,wn=w?S.names[w]:null,pl=S.saved>1?"s":"";
       const P="👑 Le Prince Claus";
       return [
-        {auto:4600,fx(){
-          banner("🎄 Bienvenue au Pôle Nord ! 🎄","Les sauveurs de Noël sont attendus…");
+        {fx(){
+          banner("🎄 Bienvenue au Pôle Nord ! 🎄","Les sauveurs de Noël sont attendus…<br>[clic / Espace pour continuer]");
           fanfare();bells();toot(3400);barrage(5);rain(70);setTimeout(applause,900);
           $("#plaqueA").classList.add("on");$("#plaqueB").classList.add("on");
         }},
@@ -1718,14 +1751,7 @@ function initHost(){
           $("#poleScore").innerHTML='<div class="score A"><span>'+esc(S.names.A)+'</span><b>'+a+'</b></div><div class="score B"><span>'+esc(S.names.B)+'</span><b>'+b+'</b></div><div class="panel" style="padding:8px 14px;font-weight:800">🎁 Cadeaux sauvés : '+S.saved+' / '+n+'</div>';
           $("#poleScore").style.display="flex";spotlight();fanfare();rain(80);bells(10);
         }},
-        {who:P,t:"Pour fêter ça, le Pôle Nord offre un paquet surprise "+(w?"à l'équipe "+wn:"aux deux équipes")+" ! 🎁 Allez, ouvrez-le !",fx(){
-          $("#pGift").classList.add("drop");bells(8);
-        }},
-        {auto:3600,fx(){
-          $("#pGift").classList.add("open");applause();barrage(5);rain(100);bells();
-          banner("🎁 Paquet surprise !",w?"Pour "+esc(wn):"Pour tout le monde");
-        }},
-        {who:"🧝‍♀️ Pimprenelle",t:"Franchement… je ne suis pas sûre qu'il soit prêt pour devenir Père Noël ! 😅",fx(){banner(null)}},
+        {who:"🧝‍♀️ Pimprenelle",t:"Franchement… je ne suis pas sûre qu'il soit prêt pour devenir Père Noël ! 😅"},
         {who:P,t:"Hé ! J'ai tout entendu ! … Bon, d'accord. Merci pour tout, et JOYEUX NOËL À TOUS ! 🎄",fx(){
           fanfare();toot(5200);bells(24);applause();rain(180);barrage(14,420);
           setTimeout(()=>{if(on)banner("🎄 Joyeux Noël 2026 ! 🎄","Merci, sauveurs de Noël !")},2200);
@@ -1739,15 +1765,14 @@ function initHost(){
       if(st.fx)st.fx();
       if(st.t)say(st.who,st.t);
       else{bub.classList.remove("on");lineDone=true;clearInterval(typing);root.classList.remove("talk")}
-      clearTimeout(autoT);if(st.auto)autoT=setTimeout(next,st.auto);
     }
     function advance(){
       if(!on)return;
       if(!lineDone){clearInterval(typing);$("#pTxt").textContent=full;lineDone=true;root.classList.remove("talk");return}
-      clearTimeout(autoT);next();
+      next();
     }
     root.addEventListener("click",e=>{if(e.target.closest("#poleBtns"))return;advance()});
-    document.addEventListener("keydown",e=>{if(on&&e.code==="Space"){e.preventDefault();advance()}});
+    document.addEventListener("keydown",e=>{if(on&&e.code==="Space"){e.preventDefault();if(!e.repeat)advance()}});
     $("#btnFete").onclick=()=>{fanfare();bells(20);barrage(10,350);rain(120);toot(3000);applause()};
     $("#btnRecap").onclick=()=>{alert(S.history.map((h,i)=>(i+1)+". "+h.city+" "+(h.found?"✅":"❌")).join("\n"))};
 
@@ -1782,10 +1807,7 @@ function initHost(){
         <div class="score B" style="font-size:26px"><b>${b}</b><span>${S.names.B}</span></div>
       </div>
       <h2 style="font-size:34px">${winner?"🏆 Victoire de "+S.names[winner]+" !":"🤝 Égalité parfaite !"}</h2>
-      <div id="gift" title="Clique pour ouvrir !">🎁</div>
-      <p style="font-size:20px" id="giftTxt">${winner?"L'apprenti Père Noël vous offre un paquet surprise pour aide exceptionnelle…":"Une égalité ! Un petit duel de départage s'impose 😉"} <br><i>(clique sur le cadeau)</i></p>
       <button id="btnEpi">🗺️ Et ensuite ?</button> <button class="sec" id="btnList">📋 Récapitulatif des villes</button>`;
-    $("#gift").onclick=()=>{ SFX.fanfare(); confetti(); setMood("happy","Merci pour tout ! 🎅",8000); $("#gift").textContent="🎉"; $("#giftTxt").innerHTML="Ho ho ho ! Le paquet surprise est pour <b>"+(winner?S.names[winner]:"les deux équipes… après départage")+"</b> !"; };
     $("#btnList").onclick=()=>{ alert(S.history.map((h,i)=>(i+1)+". "+h.city+" "+(h.found?"✅":"❌")).join("\n")); };
     $("#btnEpi").onclick=startEpilogue;
     startFinale(()=>{ POLE.open({a,b,winner,saved}); });
